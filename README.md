@@ -20,7 +20,7 @@ I did three things here:
 
 The network is Example 7.9 from Saadat's *Power System Analysis*: five buses and seven lines on a 100 MVA base. Bus 1 balances the system (slack), Buses 2 and 3 hold their voltage with generators (PV), and Buses 4 and 5 are loads (PQ).
 
-**What I found:** the extra 2.4 MW at Bus 5 pulls its voltage down from 0.9901 to 0.9879 p.u., makes the slack generator supply about 2.6 MW more, and raises line losses from 3.05 to 3.25 MW. The difference between those two extra figures and the added load is the cost of moving more power through the lines.
+**What I found:** adding 2.4 MW and 1.6 Mvar at Bus 5 pulls its voltage down from 0.9901 to 0.9879 p.u. The slack generator has to supply about 2.6 MW more: 2.4 MW for the new load and about 0.2 MW for extra line losses, which rise from 3.05 to 3.25 MW.
 
 Newton–Raphson suits this problem because the power equations are nonlinear and it closes in on the answer very quickly: three voltage corrections are enough here.
 
