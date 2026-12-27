@@ -105,7 +105,7 @@ The **MATLAB** code does all the solving, from building the matrix to reporting 
 
 The **Simulink** model is the cross-check: [`AnushreeB24233PowerSIMULINK.slx`](Simulink/models/AnushreeB24233PowerSIMULINK.slx), saved in the +4 % state. Its load nominal voltages are taken from the MATLAB solution; see [methodology](docs/methodology.md#simulink-comparison).
 
-<p align="center"><img src="results/simulation_screenshots/simulink_model.svg" alt="Simulink model of the five-bus network" width="100%"></p>
+<p align="center"><img src="results/simulation_screenshots/simulink_model.png" alt="Simulink model of the five-bus network" width="100%"></p>
 
 <sub>Redrawn from the model file for readability: blocks and connections match the <code>.slx</code>, wires are re-routed. <a href="results/simulation_screenshots/simulink_model_thumbnail.png">Original Simulink thumbnail</a>.</sub>
 
