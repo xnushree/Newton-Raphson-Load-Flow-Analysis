@@ -134,7 +134,7 @@ More: [full results](docs/results.md) · [MATLAB command window](results/simulat
 ├── MATLAB/source/              original solver scripts
 ├── Simulink/models/            original Simulink model
 ├── docs/                       methodology, formulation, architecture, results, report
-├── results/                    plots, CSV data, screenshots
+├── results/                    CSV data, screenshots
 ├── assets/                     banner and bus animation
 └── tools/                      Python port and result check
 ```

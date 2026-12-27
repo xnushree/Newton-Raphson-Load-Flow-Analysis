@@ -4,5 +4,4 @@
 *.gif binary
 *.m -text linguist-language=MATLAB
 # Keep the language statistics about the engineering work
-*.html linguist-vendored
 tools/** linguist-vendored
