@@ -159,6 +159,10 @@ The present implementation focuses exclusively on balanced, steady-state power-f
 
 Future development could extend the framework to incorporate PV-to-PQ bus conversion based on reactive power limits, external network data integration, and larger IEEE benchmark systems. Additional enhancements may include comparative evaluation of Fast-Decoupled and Gauss–Seidel load-flow methods, Continuation Power Flow, N−1 contingency analysis, and Optimal Power Flow (OPF).
 
+## Acknowledgment
+
+Claude was used for repository organization and animation creation. All MATLAB/Simulink implementations and results were independently completed and verified by Author.
+
 ## Author 
 
 Anushree Verma
