@@ -1,35 +1,29 @@
-<p align="center"><img src="assets/banner/banner.svg" alt="Newton–Raphson load flow analysis of a five-bus power system" width="100%"></p>
 
 # Newton–Raphson Load Flow Analysis of a Five-Bus Power System
 
-![MATLAB](https://img.shields.io/badge/MATLAB-load%20flow%20solver-e16737)
-![Simulink](https://img.shields.io/badge/Simulink-R2024a%20model-0076a8)
-![Power Systems](https://img.shields.io/badge/Power%20Systems-5%20bus%2C%207%20line-2ea878)
-![Numerical Analysis](https://img.shields.io/badge/Numerical%20Analysis-Newton--Raphson-3987e5)
-
-> What happens to a small power grid when one load grows? I solved a five-bus system with my own Newton–Raphson code in MATLAB, checked it against a Simulink model, then raised the demand at Bus 5 to find out.
+What happens to a small power grid when one load grows? I solved a five-bus system with my own Newton–Raphson code in MATLAB, checked it against a Simulink model, then raised the demand at Bus 5 to find out.
 
 ## What this project does
-A power grid has to be checked before anyone can say it is operating well: what voltage sits at each bus, how much each generator must produce, how power splits between the lines, and how much is lost on the way. A **load-flow study** answers those questions.
+A power grid has to be checked before anyone can say it is operating well; what voltage sits at each bus, how much each generator must produce, how power splits between the lines, and how much is lost on the way. A **load-flow study** answers those questions.
 
 I did three things here:
 
 1. **Wrote a load-flow solver in MATLAB.** It builds the admittance matrix from the line data, then uses Newton–Raphson to correct the voltage guesses until the power at every bus balances.
-2. **Built the same network in Simulink** and compared its bus voltages, angles and generator powers with my code's.
+2. **Built the same network in Simulink** and compared its bus voltages, angles and generator powers with the MATLAB code.
 3. **Increased the Bus 5 load by 4 %** (both MW and Mvar) and measured what changed.
 
 The network is Example 7.9 from Saadat's *Power System Analysis*: five buses and seven lines on a 100 MVA base. Bus 1 balances the system (slack), Buses 2 and 3 hold their voltage with generators (PV), and Buses 4 and 5 are loads (PQ).
 
-**What I found:** adding 2.4 MW and 1.6 Mvar at Bus 5 pulls its voltage down from 0.9901 to 0.9879 p.u. The slack generator has to supply about 2.6 MW more: 2.4 MW for the new load and about 0.2 MW for extra line losses, which rise from 3.05 to 3.25 MW.
+**Conclusion drawn:** adding 2.4 MW and 1.6 Mvar at Bus 5 pulls its voltage down from 0.9901 to 0.9879 p.u. The slack generator has to supply about 2.6 MW more: 2.4 MW for the new load and about 0.2 MW for extra line losses, which rise from 3.05 to 3.25 MW.
 
-Newton–Raphson suits this problem because the power equations are nonlinear and it closes in on the answer very quickly: three voltage corrections are enough here.
+Newton–Raphson suits this problem because the power equations are nonlinear and it closes in on the answer very quickly; three voltage corrections are enough here.
 
 ## Five-bus power flow
 <p align="center"><img src="assets/animations/five_bus_flow.svg" alt="Animated single-line diagram of the solved five-bus network" width="100%"></p>
 
-Base case. Moving dots show the direction of active power, and faster dots mean more power. The MW figure on each line is the flow leaving the first bus.
+Moving dots show the direction of active power, and faster dots mean more power. The MW figure on each line is the flow leaving the first bus.
 
-## What is inside
+## Contents
 - An admittance matrix assembled from π-model line data
 - A Newton–Raphson solver with all four Jacobian blocks written out by hand
 - Separate handling for slack, PV and PQ buses
