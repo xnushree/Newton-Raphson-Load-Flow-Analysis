@@ -1,0 +1,5 @@
+*.slx binary
+*.pdf binary
+*.png binary
+*.gif binary
+*.m -text
