@@ -73,8 +73,6 @@ Values from the Python port, which matches the MATLAB output and report to their
 
 Loss rises by 0.193 MW (6.33 %). Line 2–5 has the largest loss in both cases.
 
-![Line flows](../results/power_flow/line_flows.png)
-![Line losses](../results/power_flow/line_losses.png)
 
 ## MATLAB output (+4 % case)
 ![MATLAB command window](../results/simulation_screenshots/CommandWindow.png)
