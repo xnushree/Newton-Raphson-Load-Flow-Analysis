@@ -88,8 +88,11 @@ for key, title, unit, path in (("pf","Line active-power flow at sending bus","MW
     a.set_xticks(xl, [f"{l['f']}–{l['t']}" for l in res["base"]["lines"]]); a.margins(y=.12); save(f, a, path)
 
 # ---------- demo ----------
-tpl = (ROOT / "tools/demo_template.html").read_text(encoding="utf-8")
-(ROOT / "visualization/interactive_demo/index.html").write_text(tpl.replace("/*DATA*/", json.dumps(data, separators=(",",":"))), encoding="utf-8")
+import re
+page = ROOT / "visualization/interactive_demo/index.html"
+html, n = re.subn(r"(?m)^const DATA=.*;$", lambda _: "const DATA=" + json.dumps(data, separators=(",", ":")) + ";", page.read_text(encoding="utf-8"))
+assert n == 1
+page.write_text(html, encoding="utf-8")
 
 # ---------- banner ----------
 pts = {1:(820,80),3:(960,80),4:(1100,80),2:(820,220),5:(1100,220)}

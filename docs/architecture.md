@@ -26,4 +26,4 @@ flowchart LR
 - The two scripts differ in one line only, the Bus 5 load.
 - The demo is one HTML file with embedded data and no external libraries. It replays values; it does not execute MATLAB.
 - The demo's Ybus stage rebuilds the matrix in JavaScript from the line data so that it can be shown line by line.
-- To change the demo, edit `tools/demo_template.html` or `tools/nr_port.py` and run `python tools/build.py`.
+- To change the demo, edit `visualization/interactive_demo/index.html` or `tools/nr_port.py` and run `python tools/build.py`.
