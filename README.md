@@ -62,7 +62,8 @@ $$\begin{bmatrix}\Delta P\\ \Delta Q\end{bmatrix} = \begin{bmatrix}H & N\\ M & L
 | H, N | ∂P/∂δ, ∂P/∂\|V\| |
 | M, L | ∂Q/∂δ, ∂Q/∂\|V\| |
 
-The slack bus contributes no equation, PV buses contribute ΔP only, and PQ buses contribute both. Full element expressions: [mathematical formulation](docs/mathematical_formulation.md).
+The slack bus contributes no equation, PV buses contribute ΔP only, and PQ buses contribute both. 
+Full element expressions: [mathematical formulation](docs/mathematical_formulation.md).
 
 ## The five-bus system
 **Specified data** (base case)
@@ -107,8 +108,6 @@ The **Simulink** model is the cross-check: [`AnushreeB24233PowerSIMULINK.slx`](S
 
 <p align="center"><img src="results/simulation_screenshots/simulink_model.png" alt="Simulink model of the five-bus network" width="100%"></p>
 
-<sub>Redrawn from the model file for readability: blocks and connections match the <code>.slx</code>, wires are re-routed. <a href="results/simulation_screenshots/simulink_model_thumbnail.png">Original Simulink thumbnail</a>.</sub>
-
 ## What the results show
 | | Base | Bus 5 +4 % |
 |--|--|--|
@@ -134,7 +133,7 @@ More: [full results](docs/results.md) · [MATLAB command window](results/simulat
 ```
 
 ## Run it yourself
-**MATLAB.** No external data or add-on toolbox calls appear in the scripts (they have not been tested on a specific release here).
+**MATLAB.** No external data or add-on toolbox calls appear in the scripts.
 ```matlab
 cd MATLAB/source
 AnushreeB24233PowerMATLABpre     % base case
@@ -152,16 +151,19 @@ Then open `powergui` → *Load Flow Analyzer* and compute.
 python tools/check.py   # compare with reported results
 ```
 
-## What it does not do yet
-The study covers balanced steady-state operation only, lets PV generators supply any amount of reactive power, and keeps the five-bus data inside each script.
+## Current Limitations
 
-Next steps worth trying: PV-to-PQ switching at Q limits, external case files and larger IEEE test systems, fast-decoupled and Gauss–Seidel comparisons, continuation power flow, N−1 contingency analysis, optimal power flow.
+The present implementation focuses exclusively on balanced, steady-state power-flow analysis. PV generator reactive power limits are not currently enforced, and the five-bus network parameters are defined independently within the respective scripts rather than maintained in a centralized configuration.
 
-## References and acknowledgments
+## Potential Extensions
+
+Future development could extend the framework to incorporate PV-to-PQ bus conversion based on reactive power limits, external network data integration, and larger IEEE benchmark systems. Additional enhancements may include comparative evaluation of Fast-Decoupled and Gauss–Seidel load-flow methods, Continuation Power Flow, N−1 contingency analysis, and Optimal Power Flow (OPF).
+
+## Author 
+
+Anushree Verma
+
+## References
+
 1. H. Saadat, *Power System Analysis*, McGraw-Hill (Example 7.9).
-2. J. J. Grainger and W. D. Stevenson, *Power System Analysis*, McGraw-Hill, 1994.
-3. W. F. Tinney and C. E. Hart, "Power flow solution by Newton's method," *IEEE Trans. Power App. Syst.*, PAS-86, 1967.
-4. B. Stott, "Review of load-flow calculation methods," *Proc. IEEE*, 62(7), 1974.
-5. MathWorks, Simscape Electrical documentation (Load Flow Analyzer).
-
-**Author:** Anushree Verma, School of Computing and Electrical Engineering, IIT Mandi.
+2. MathWorks, Simscape Electrical documentation (Load Flow Analyzer).
