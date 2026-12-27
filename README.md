@@ -7,31 +7,39 @@
 ![Power Systems](https://img.shields.io/badge/Power%20Systems-5%20bus%2C%207%20line-2ea878)
 ![Numerical Analysis](https://img.shields.io/badge/Numerical%20Analysis-Newton--Raphson-3987e5)
 
-> A MATLAB Newton–Raphson solver for a five-bus network, compared against a Simulink model, with a study of increased demand at Bus 5.
+> What happens to a small power grid when one load grows? I solved a five-bus system with my own Newton–Raphson code in MATLAB, checked it against a Simulink model, then raised the demand at Bus 5 to find out.
 
-## Project overview
-**Load-flow (power-flow) analysis** finds the steady-state voltage magnitude and angle at every bus, and from them the generator outputs, line flows and losses. It underpins operating decisions, voltage regulation, loss assessment and network planning.
+## What this project does
+A power grid has to be checked before anyone can say it is operating well: what voltage sits at each bus, how much each generator must produce, how power splits between the lines, and how much is lost on the way. A **load-flow study** answers those questions.
 
-The equations are nonlinear. **Newton–Raphson** linearises them at each estimate and converges quadratically near the solution, so the number of iterations stays small.
+I did three things here:
 
-The model (Saadat, Example 7.9) has one slack bus, two generator (PV) buses, two load (PQ) buses and seven transmission lines on a 100 MVA base.
+1. **Wrote a load-flow solver in MATLAB.** It builds the admittance matrix from the line data, then uses Newton–Raphson to correct the voltage guesses until the power at every bus balances.
+2. **Built the same network in Simulink** and compared its bus voltages, angles and generator powers with my code's.
+3. **Increased the Bus 5 load by 4 %** (both MW and Mvar) and measured what changed.
 
-## Interactive demonstration
+The network is Example 7.9 from Saadat's *Power System Analysis*: five buses and seven lines on a 100 MVA base. Bus 1 balances the system (slack), Buses 2 and 3 hold their voltage with generators (PV), and Buses 4 and 5 are loads (PQ).
+
+**What I found:** the extra 2.4 MW at Bus 5 pulls its voltage down from 0.9901 to 0.9879 p.u., makes the slack generator supply about 2.6 MW more, and raises line losses from 3.05 to 3.25 MW. The difference between those two extra figures and the added load is the cost of moving more power through the lines.
+
+Newton–Raphson suits this problem because the power equations are nonlinear and it closes in on the answer very quickly: three voltage corrections are enough here.
+
+## Watch it solve
 [![Animated preview of the five-bus Newton-Raphson demo](assets/animations/demo_preview.gif)](https://xnushree.github.io/Newton-Raphson-Load-Flow-Analysis/)
 
 **[Launch the demo](https://xnushree.github.io/Newton-Raphson-Load-Flow-Analysis/)** (needs GitHub Pages enabled), or download the repository and open [`visualization/interactive_demo/index.html`](visualization/interactive_demo/index.html) in a browser.
 
-Step through initialisation, line-by-line Ybus construction, injections, mismatches, the 6×6 Jacobian, voltage corrections, convergence and line flows, for both load cases. It **replays precomputed values**; MATLAB is not running in the browser.
+You can follow the solution one step at a time: the flat starting guess, Ybus growing line by line, the power mismatches, the 6×6 Jacobian, each voltage correction, and finally power moving through the lines. Switch between the two load cases to compare them. The demo **replays precomputed values**; MATLAB is not running in the browser.
 
-## Key features
-- Ybus built from nominal-π line data
-- Newton–Raphson solver in polar form with analytical H, N, M, L blocks
-- Slack, PV and PQ bus handling
-- Line-end power flows and losses
-- Base case and +4 % Bus 5 demand study
-- Three-phase Simulink model with Load Flow Bus blocks
+## What is inside
+- An admittance matrix assembled from π-model line data
+- A Newton–Raphson solver with all four Jacobian blocks written out by hand
+- Separate handling for slack, PV and PQ buses
+- Power flow and loss for every line
+- A before-and-after comparison of the Bus 5 load increase
+- A three-phase Simulink version of the network
 
-## System architecture
+## How the solver works
 ```mermaid
 flowchart TD
   A[Bus and line matrices] --> B[Form Ybus]
@@ -46,7 +54,9 @@ flowchart TD
   F -- yes --> J[Generator powers, line flows, losses]
 ```
 
-## Mathematical formulation
+## The mathematics
+The solver guesses the voltages, works out what power those voltages would produce, and compares that with what each bus is supposed to have. The Jacobian says how to adjust the guess.
+
 Complex bus voltage: $V_i = |V_i|\angle\delta_i$, and $\delta_{ij}=\delta_i-\delta_j$.
 
 $$P_i = \sum_j |V_i||V_j|(G_{ij}\cos\delta_{ij} + B_{ij}\sin\delta_{ij})$$
@@ -62,7 +72,7 @@ $$\begin{bmatrix}\Delta P\\ \Delta Q\end{bmatrix} = \begin{bmatrix}H & N\\ M & L
 
 The slack bus contributes no equation, PV buses contribute ΔP only, and PQ buses contribute both. Full element expressions: [mathematical formulation](docs/mathematical_formulation.md).
 
-## Five-bus system configuration
+## The five-bus system
 **Specified data** (base case)
 
 | Bus | Type | V (p.u.) | δ (°) | Pg (MW) | Qg (Mvar) | Pl (MW) | Ql (Mvar) |
@@ -93,19 +103,19 @@ The slack bus contributes no equation, PV buses contribute ΔP only, and PQ buse
 | 4 | 1.0186 | −3.2431 | −50.000 | −30.000 |
 | 5 | 0.9901 | −4.4051 | −60.000 | −40.000 |
 
-## MATLAB and Simulink implementation
-**MATLAB** performs the numerical solution: matrix assembly, the Jacobian, the iterative solve and line-flow calculation. Each script is self-contained.
+## MATLAB and Simulink
+The **MATLAB** code does all the solving, from building the matrix to reporting line flows. There is one script per load case, and each runs on its own.
 
 | Script | Case |
 |--|--|
 | [`AnushreeB24233PowerMATLABpre.m`](MATLAB/source/AnushreeB24233PowerMATLABpre.m) | Base: Bus 5 = 60 MW, 40 Mvar |
 | [`AnushreeB24233PowerMATLABpost4.m`](MATLAB/source/AnushreeB24233PowerMATLABpost4.m) | +4 %: Bus 5 = 62.4 MW, 41.6 Mvar |
 
-**Simulink** provides the comparison model: [`AnushreeB24233PowerSIMULINK.slx`](Simulink/models/AnushreeB24233PowerSIMULINK.slx), saved in the +4 % state. Its load nominal voltages are taken from the MATLAB solution; see [methodology](docs/methodology.md#simulink-comparison).
+The **Simulink** model is the cross-check: [`AnushreeB24233PowerSIMULINK.slx`](Simulink/models/AnushreeB24233PowerSIMULINK.slx), saved in the +4 % state. Its load nominal voltages are taken from the MATLAB solution; see [methodology](docs/methodology.md#simulink-comparison).
 
-![Simulink model thumbnail](results/simulation_screenshots/simulink_model_thumbnail.png)
+<p align="center"><img src="results/simulation_screenshots/simulink_model.png" alt="Simulink model of the five-bus network" width="760"></p>
 
-## Results and performance
+## What the results show
 | | Base | Bus 5 +4 % |
 |--|--|--|
 | MATLAB iteration counter (voltage corrections) | 4 (3) | 4 (3) |
@@ -138,7 +148,7 @@ More: [full results](docs/results.md) · [MATLAB command window](results/simulat
 └── index.html                  GitHub Pages entry point
 ```
 
-## How to run
+## Run it yourself
 **MATLAB.** No external data or add-on toolbox calls appear in the scripts (they have not been tested on a specific release here).
 ```matlab
 cd MATLAB/source
@@ -158,10 +168,10 @@ python tools/check.py   # compare with reported results
 python tools/build.py   # regenerate plots, data and demo
 ```
 
-## Limitations and future work
-Current limits: balanced steady state only, no PV reactive limits, five buses, data defined inside each script.
+## What it does not do yet
+The study covers balanced steady-state operation only, lets PV generators supply any amount of reactive power, and keeps the five-bus data inside each script.
 
-Possible extensions, none implemented yet: PV-to-PQ switching at Q limits, external case files and larger IEEE test systems, fast-decoupled and Gauss–Seidel comparisons, continuation power flow, N−1 contingency analysis, optimal power flow.
+Next steps worth trying: PV-to-PQ switching at Q limits, external case files and larger IEEE test systems, fast-decoupled and Gauss–Seidel comparisons, continuation power flow, N−1 contingency analysis, optimal power flow.
 
 ## References and acknowledgments
 1. H. Saadat, *Power System Analysis*, McGraw-Hill (Example 7.9).
