@@ -25,9 +25,9 @@ The network is Example 7.9 from Saadat's *Power System Analysis*: five buses and
 Newton–Raphson suits this problem because the power equations are nonlinear and it closes in on the answer very quickly: three voltage corrections are enough here.
 
 ## Watch it solve
-[![Animated preview of the five-bus Newton-Raphson demo](assets/animations/demo_preview.gif)](https://xnushree.github.io/Newton-Raphson-Load-Flow-Analysis/)
+[![Animated preview of the five-bus Newton-Raphson demo](assets/animations/demo_preview.gif)](https://xnushree.github.io/Newton-Raphson-Load-Flow-Analysis/visualization/interactive_demo/)
 
-**[Launch the demo](https://xnushree.github.io/Newton-Raphson-Load-Flow-Analysis/)** (needs GitHub Pages enabled), or download the repository and open [`visualization/interactive_demo/index.html`](visualization/interactive_demo/index.html) in a browser.
+**[Launch the demo](https://xnushree.github.io/Newton-Raphson-Load-Flow-Analysis/visualization/interactive_demo/)** (needs GitHub Pages enabled), or download the repository and open [`visualization/interactive_demo/index.html`](visualization/interactive_demo/index.html) in a browser.
 
 You can follow the solution one step at a time: the flat starting guess, Ybus growing line by line, the power mismatches, the 6×6 Jacobian, each voltage correction, and finally power moving through the lines. Switch between the two load cases to compare them. The demo **replays precomputed values**; MATLAB is not running in the browser.
 
@@ -113,7 +113,9 @@ The **MATLAB** code does all the solving, from building the matrix to reporting 
 
 The **Simulink** model is the cross-check: [`AnushreeB24233PowerSIMULINK.slx`](Simulink/models/AnushreeB24233PowerSIMULINK.slx), saved in the +4 % state. Its load nominal voltages are taken from the MATLAB solution; see [methodology](docs/methodology.md#simulink-comparison).
 
-<p align="center"><img src="results/simulation_screenshots/simulink_model.png" alt="Simulink model of the five-bus network" width="760"></p>
+<p align="center"><img src="results/simulation_screenshots/simulink_model.svg" alt="Simulink model of the five-bus network" width="100%"></p>
+
+<sub>Redrawn from the model file for readability: blocks and connections match the <code>.slx</code>, wires are re-routed and coloured by bus. <a href="results/simulation_screenshots/simulink_model_thumbnail.png">Original Simulink thumbnail</a>.</sub>
 
 ## What the results show
 | | Base | Bus 5 +4 % |
@@ -144,8 +146,7 @@ More: [full results](docs/results.md) · [MATLAB command window](results/simulat
 ├── results/                    plots, CSV data, screenshots
 ├── assets/                     banner and demo preview
 ├── visualization/interactive_demo/
-├── tools/                      Python port, checks, build script
-└── index.html                  GitHub Pages entry point
+└── tools/                      Python port, checks, build script
 ```
 
 ## Run it yourself
