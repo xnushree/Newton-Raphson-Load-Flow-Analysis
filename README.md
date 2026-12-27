@@ -24,12 +24,10 @@ The network is Example 7.9 from Saadat's *Power System Analysis*: five buses and
 
 Newton–Raphson suits this problem because the power equations are nonlinear and it closes in on the answer very quickly: three voltage corrections are enough here.
 
-## Watch it solve
-[![Animated preview of the five-bus Newton-Raphson demo](assets/animations/demo_preview.gif)](https://xnushree.github.io/Newton-Raphson-Load-Flow-Analysis/visualization/interactive_demo/)
+## Five-bus power flow
+<p align="center"><img src="assets/animations/five_bus_flow.svg" alt="Animated single-line diagram of the solved five-bus network" width="100%"></p>
 
-**[Launch the demo](https://xnushree.github.io/Newton-Raphson-Load-Flow-Analysis/visualization/interactive_demo/)** (needs GitHub Pages enabled), or download the repository and open [`visualization/interactive_demo/index.html`](visualization/interactive_demo/index.html) in a browser.
-
-You can follow the solution one step at a time: the flat starting guess, Ybus growing line by line, the power mismatches, the 6×6 Jacobian, each voltage correction, and finally power moving through the lines. Switch between the two load cases to compare them. The demo **replays precomputed values**; MATLAB is not running in the browser.
+Base case. Moving dots show the direction of active power, and faster dots mean more power. The MW figure on each line is the flow leaving the first bus.
 
 ## What is inside
 - An admittance matrix assembled from π-model line data
@@ -115,7 +113,7 @@ The **Simulink** model is the cross-check: [`AnushreeB24233PowerSIMULINK.slx`](S
 
 <p align="center"><img src="results/simulation_screenshots/simulink_model.svg" alt="Simulink model of the five-bus network" width="100%"></p>
 
-<sub>Redrawn from the model file for readability: blocks and connections match the <code>.slx</code>, wires are re-routed and coloured by bus. <a href="results/simulation_screenshots/simulink_model_thumbnail.png">Original Simulink thumbnail</a>.</sub>
+<sub>Redrawn from the model file for readability: blocks and connections match the <code>.slx</code>, wires are re-routed. <a href="results/simulation_screenshots/simulink_model_thumbnail.png">Original Simulink thumbnail</a>.</sub>
 
 ## What the results show
 | | Base | Bus 5 +4 % |
@@ -129,13 +127,6 @@ The **Simulink** model is the cross-check: [`AnushreeB24233PowerSIMULINK.slx`](S
 
 The fall from 0.9901 to 0.9879 p.u. is the effect of the added load, not a change during iteration. The report's Simulink values match MATLAB to the displayed precision.
 
-![Convergence](results/convergence/max_mismatch.png)
-![Voltage magnitude](results/voltage_profiles/voltage_magnitude.png)
-![Voltage angle](results/voltage_profiles/voltage_angle.png)
-![Active power](results/power_flow/active_power.png)
-![Reactive power](results/power_flow/reactive_power.png)
-![Line flows](results/power_flow/line_flows.png)
-
 More: [full results](docs/results.md) · [MATLAB command window](results/simulation_screenshots/CommandWindow.png) · [project report](docs/report/AnushreeB24233PowerREPORT.pdf)
 
 ## Repository structure
@@ -144,9 +135,8 @@ More: [full results](docs/results.md) · [MATLAB command window](results/simulat
 ├── Simulink/models/            original Simulink model
 ├── docs/                       methodology, formulation, architecture, results, report
 ├── results/                    plots, CSV data, screenshots
-├── assets/                     banner and demo preview
-├── visualization/interactive_demo/
-└── tools/                      Python port, checks, build script
+├── assets/                     banner and bus animation
+└── tools/                      Python port and result check
 ```
 
 ## Run it yourself
@@ -163,10 +153,9 @@ open_system('Simulink/models/AnushreeB24233PowerSIMULINK.slx')
 ```
 Then open `powergui` → *Load Flow Analyzer* and compute.
 
-**Plots and demo** (Python 3 with NumPy and Matplotlib):
+**Result check** (Python 3 with NumPy):
 ```bash
 python tools/check.py   # compare with reported results
-python tools/build.py   # regenerate plots, data and demo
 ```
 
 ## What it does not do yet

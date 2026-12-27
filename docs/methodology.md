@@ -37,4 +37,4 @@ The model runs at 60 Hz. Table III of the report converts per-unit values to L a
 | Numerical results | Python port compared with the report tables and the MATLAB command-window capture (`python tools/check.py`) |
 | Simulink model | XML inspected: topology thumbnail, line R, X, B/2, loads, source set-points. **Not simulated.** |
 | Simulink numbers | Taken from the report |
-| Interactive demo | Run in headless Chromium: every step of both cases, controls, phone width |
+| Bus animation | Values taken from the Python port and viewed in headless Chromium |
